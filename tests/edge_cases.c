@@ -1,8 +1,7 @@
-
 #include <stdio.h>
 #include <limits.h>
 #include "../main.h"
- 
+
 /*
  * Build twice to compare our _printf with glibc's printf
  * (see the Testing section of README.md for the exact commands).
@@ -13,7 +12,7 @@
 #else
 #define P _printf
 #endif
- 
+
 #define RUN(label, call) do { \
 	int r; \
 	fprintf(stderr, "%-22s [", label); \
@@ -21,7 +20,7 @@
 	fflush(stdout); \
 	fprintf(stderr, "] ret=%d\n", r); \
 } while (0)
- 
+
 /**
  * main - runs the edge cases
  *
@@ -38,4 +37,3 @@ int main(void)
 	RUN("unknown %y", P("%y|"));
 	return (0);
 }
- 
